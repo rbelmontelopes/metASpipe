@@ -1,0 +1,9 @@
+name: dustmasker
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - blast
+  - python=3.11
+  - pigz

@@ -1,0 +1,8 @@
+name: eggnog
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - gffread
+  - python=3.11

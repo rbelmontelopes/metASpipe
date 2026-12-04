@@ -1,0 +1,68 @@
+#output directory
+outdir: "results"
+
+#path to CSV with sample names and path to the assembly files
+samples: 'test.csv'
+
+
+#Number of CPUs 
+cpus : 8
+
+#Path to protein db to use with miniprot
+protein_db : 'uniprot_sprot_euk_novert.faa.gz'
+
+#path to eggnog database
+eggnog_db_dir: null
+
+#project db dir
+db_cache_dir: "${baseDir}/databases"
+
+#Max number of CPUs for mmseqs (set according to the avaliable number of processors)
+mmseqs_cpus: 16
+
+#collapses identical and ≥99% identical proteins
+mmseqs_min_seq_id: 0.99
+
+#seq needs to cover at least 90% of the longer sequence
+mmseqs_cov: 0.8
+
+# Max concurrent eggNOG-mapper jobs (keep at 1 on 64 GB RAM / HDD systems)
+eggnog_max_forks: 1
+
+#Max number of CPUs for eggnog (set according to the avaliable number of processors)
+eggnog_cpus: 16
+
+# Load eggNOG SQLite database into RAM (set to true only on machines with >=64-128 GB RAM)
+eggnog_dbmem: false
+
+#set the diammond sensitivity in eggnog_mapper
+#dmnd_sensmode: "mid-sensitive"
+
+# Metadata columns from samples.csv to aggregate functional profiles by
+metadata_cols:
+  - location
+
+#core gene threshold, 90% of the samples
+core_threshold: 0.90
+
+#shell gene threshold
+shell_threshold: 0.15
+
+#minimum group size for a category to be included in the comparison
+min_group_size: 3
+
+# Continuous numeric columns for Spearman rank correlation (ignores missing/NA values)
+continuous_cols:
+  - altitude
+
+# Minimum non-missing samples required to run correlation
+min_corr_samples: 5    
+
+# Minimum GO graph depth from root (0 = root terms, 1 = broad top-level, 2+ = specific terms)
+min_go_depth: 2
+
+#FDR cutoff for filtering and plotting
+fdr_cutoff: 0.05
+
+#Minimum fold enrichment for filtering and plotting
+min_fold_enrichment: 1.5

@@ -1,0 +1,8 @@
+name: pyrodigal
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - pyrodigal
+  - python=3.8

@@ -1,0 +1,8 @@
+name: miniprot
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - miniprot
+  - python=3.11

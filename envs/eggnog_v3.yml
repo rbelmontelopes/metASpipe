@@ -1,0 +1,14 @@
+name: eggnog_v3
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - diamond
+  - mmseqs2
+  - hmmer
+  - wget
+  - scipy
+  - pip:
+      - git+https://github.com/eggnogdb/eggnog-mapper.git
