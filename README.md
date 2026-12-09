@@ -24,7 +24,9 @@ Additionally the following softwares will be installed in dedicated conda enviro
 
 - The params.yml file control all the input parameters. The metagenome assemblies need to be passed in '.csv' file including a sample id (*sample_id* column), the path to the assembly file (*genome* column), and additional columns of categorical or continuous metadata to aggregate the functional profiles. The categorical columns should be passed for the *metadata_cols* parameter, while the continuous columns could be passed for the *continuous_cols* parameter.
 
-- A protein db file is needed to run miniprot, and should be indicated in the params.yml file. If you already has the EggNog v.3 database for MMSeq you can indicate the path to the directory, if no *eggnog_db_dir* is indicated the pipeline will download the database automatically.
+- A protein db file is needed to run miniprot, and should be indicated in the params.yml file. The helper script *download_uniprot_nonvertebrates.sh* can download a subset of eukaryotic sequences from UniProt that not include vertebrate sequences, but is possible to use diferent protein databases for this step.
+
+- If you already has the EggNog v.3 database for MMSeq you can indicate the path to the directory, if no *eggnog_db_dir* is indicated the pipeline will download the database automatically.
 
 - The number of cpus is separated for some of the different processes, as the first steps (tiara, dustmasker, gene predictions) are fearsible to be run parallel, with *cpus* controlling the number of threads for all these processes. 
 
