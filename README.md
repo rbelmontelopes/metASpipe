@@ -78,4 +78,6 @@ nextflow run metASpipe.nf -params-file params.yml
 
 ## Limitations
 
+- To be done
+
 
