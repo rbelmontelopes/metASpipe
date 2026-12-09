@@ -30,7 +30,7 @@ Additionally the following softwares will be installed in dedicated conda enviro
 
 - The MMSeq process needs the outputs of these previous processes for all samples to generate the databases of non-redundant proteins so it can benefit for a larger number of processors (*mmseqs_cpus*). is possible to adjust the parameters for MMSeqs identity (*mmseqs_min_seq_id*) and coverage (*mmseqs_cov*). 
 
-The eggnog mapper process is the one that is more memory intensive, so it is possible to adjust the number of concurrent processes with *eggnog_max_forks*, as well as the number of CPUs used with *eggnog_cpus*
+- The eggnog mapper process is the one that is more memory intensive, so it is possible to adjust the number of concurrent processes with *eggnog_max_forks*, as well as the number of CPUs used with *eggnog_cpus*
 
 - The parameters for core/shell genes, minimum group size to be included in the comparisons, minimal number of samples to run correlations, minimum GO graph level for enrichment analysis, FDR cuttoff, and minimum fold enrichment can all be changed in the params.yml file.
 
