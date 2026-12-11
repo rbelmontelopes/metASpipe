@@ -1,4 +1,4 @@
-name: eggnog
+name: gffread
 channels:
   - conda-forge
   - bioconda

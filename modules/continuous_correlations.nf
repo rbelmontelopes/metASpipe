@@ -2,9 +2,9 @@
 
 // calculate correlations for continuous metadata 
 process continuous_correlations {
-    tag {"$category"}
+    tag { "$category" }
     conda "${projectDir}/envs/tiara.yml"
-    publishDir {"${params.outdir}/continuous_correlations/${category}"}, mode: 'copy'
+    publishDir { "${params.outdir}/continuous_correlations/${category}" }, mode: 'copy'
 
     input:
     tuple val(category), path(sample_matrices)
@@ -51,7 +51,7 @@ process continuous_correlations {
         n = len(pvals)
         if n == 0:
             return []
-        indexed = sorted(enumerate(pvals), key=lambda x: x)
+        indexed = sorted(enumerate(pvals), key=lambda x: x[1])
         qvals = [1.0] * n
         prev = 1.0
         for rank in range(n, 0, -1):
@@ -61,7 +61,6 @@ process continuous_correlations {
             prev = q
         return qvals
 
-    # 0. Parse go-basic.obo for namespace, term name, and shortest depth from root
     def parse_go_obo(obo_path):
         go_info = {}
         alt_map = {}
@@ -103,10 +102,10 @@ process continuous_correlations {
                     elif line.startswith("alt_id: "):
                         cur_alts.append(line[8:].strip())
                     elif line.startswith("is_a: "):
-                        p_id = line[6:].split("!").strip()
+                        p_id = line[6:].split("!")[0].strip()
                         cur_parents.append(p_id)
                     elif line.startswith("relationship: part_of "):
-                        p_id = line[22:].split("!").strip()
+                        p_id = line[22:].split("!")[0].strip()
                         cur_parents.append(p_id)
                     elif line == "is_obsolete: true":
                         is_obs = True
@@ -129,7 +128,6 @@ process continuous_correlations {
 
     go_info, go_alt_map, go_depths = parse_go_obo(os.path.join("${eggnog_db_dir}", "go-basic.obo"))
 
-    # 1. Load numeric metadata per sample, ignoring missing values
     meta_by_col = {}
     with open("${samples_csv}", "r", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
@@ -143,8 +141,7 @@ process continuous_correlations {
                 num = parse_float(row.get(c, ""))
                 if num is not None:
                     meta_by_col[c][sid] = num
-    # 2. Helper to run Spearman correlations on one ontology table
-    def run_spearman_table(out_field, mat_samples, parsed_rows, is_go=False):
+       def run_spearman_table(out_field, mat_samples, parsed_rows, is_go=False):
         if not parsed_rows:
             return
         sample_totals = {s: 0.0 for s in mat_samples}
@@ -176,7 +173,7 @@ process continuous_correlations {
                     continue
                 mean_rel_pct = (sum(y_rel) / len(y_rel)) * 100.0
                 if is_go:
-                    t_name = go_info.get(term, ("", ""))
+                    t_name = go_info.get(term, ("", ""))[1]
                     t_depth = go_depths.get(term, -1)
                     results.append([
                         term, t_name, t_depth, len(valid_samples), n_nonzero,
@@ -212,7 +209,6 @@ process continuous_correlations {
                     for r in results:
                         w.writerow(r)
 
-    # 3. Iterate over sample matrices (splitting GOs into sub-ontologies)
     for mat_path in sorted(glob.glob("*_samples.tsv")):
         base = os.path.basename(mat_path)
         field = base[len(category) + 1 : -len("_samples.tsv")]
@@ -235,7 +231,7 @@ process continuous_correlations {
                 "GO_cellular_component": {}
             }
             for r in rows:
-                prim_id = go_alt_map.get(r.strip(), r.strip())
+                prim_id = go_alt_map.get(r[0].strip(), r[0].strip())
                 if prim_id not in go_info:
                     continue
                 ns, _ = go_info[prim_id]
@@ -255,12 +251,10 @@ process continuous_correlations {
         else:
             parsed_rows = []
             for r in rows:
-                term = r
+                term = r[0]
                 counts = {s: float(r[i + 2]) for i, s in enumerate(mat_samples)}
                 parsed_rows.append((term, counts))
             run_spearman_table(field, mat_samples, parsed_rows, is_go=False)
     EOF
     """
 }
-
-
