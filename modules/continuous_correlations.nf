@@ -141,7 +141,8 @@ process continuous_correlations {
                 num = parse_float(row.get(c, ""))
                 if num is not None:
                     meta_by_col[c][sid] = num
-       def run_spearman_table(out_field, mat_samples, parsed_rows, is_go=False):
+                    
+    def run_spearman_table(out_field, mat_samples, parsed_rows, is_go=False):
         if not parsed_rows:
             return
         sample_totals = {s: 0.0 for s in mat_samples}
@@ -258,3 +259,4 @@ process continuous_correlations {
     EOF
     """
 }
+
