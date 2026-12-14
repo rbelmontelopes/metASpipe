@@ -4,7 +4,6 @@ outdir: "results"
 #path to CSV with sample names and path to the assembly files
 samples: 'test.csv'
 
-
 #Number of CPUs 
 cpus : 8
 
@@ -66,4 +65,3 @@ min_fold_enrichment: 1.5
 # (Optional: add '046', '047', '048', '049' if you also want to exclude animal Organismal Systems)
 exclude_kegg_prefixes:
   - '05'
-  - '07'
