@@ -52,13 +52,17 @@ process core_accessory_enrichment {
     EXCL_KEGG = tuple(str(p) for p in json.loads('${kegg_excl_json}'))
 
     def clean_kegg_pathway(term):
-        if term.startswith("map") or term.startswith("ko"):
-            digits = term[3:] if term.startswith("map") else term[2:]
-            if len(digits) == 5 and digits.isdigit():
-                if EXCL_KEGG and digits.startswith(EXCL_KEGG):
-                    return None
-                return f"map{digits}"
+        digits = term
+        if term.startswith("map"):
+            digits = term[3:]
+        elif term.startswith("ko"):
+            digits = term[2:]
+        if len(digits) == 5 and digits.isdigit():
+            if EXCL_KEGG and digits.startswith(EXCL_KEGG):
+                return None
+            return digits
         return term
+
 
 
     def is_missing(val):
@@ -288,6 +292,9 @@ process core_accessory_enrichment {
                 terms = [t.strip() for t in raw.split(",") if t.strip() and t.strip() != "-"]
                 if f == "KEGG_Pathway":
                     terms = [c for c in (clean_kegg_pathway(t) for t in terms) if c is not None]
+                for t in set(terms):
+                    term_bg_reps[f][t].add(rep_id)
+
 
 
             # GO terms split by sub-ontology and filtered by minimum hierarchy depth
