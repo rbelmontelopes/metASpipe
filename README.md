@@ -23,7 +23,7 @@ Additionally the following softwares will be installed in dedicated conda enviro
 
 # Usage
 
-- As everything needed can be indicated in the params.yml file, the shorted command to run the analysis is:
+- As everything needed can be indicated in the params.yml file, the shortest command to run the analysis is:
 
 ```bash
 nextflow run metASpipe.nf -params-file params.yml 
