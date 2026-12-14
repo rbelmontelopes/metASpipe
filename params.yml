@@ -60,3 +60,10 @@ fdr_cutoff: 0.05
 
 #Minimum fold enrichment for filtering and plotting
 min_fold_enrichment: 1.5
+
+# Exclude KEGG pathway numeric prefixes:
+# '05' = Human Diseases, '07' = Drug Development
+# (Optional: add '046', '047', '048', '049' if you also want to exclude animal Organismal Systems)
+exclude_kegg_prefixes:
+  - '05'
+  - '07'

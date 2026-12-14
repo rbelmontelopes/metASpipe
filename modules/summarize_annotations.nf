@@ -20,6 +20,11 @@ process summarize_annotations {
     def cols_list = !metadata_cols ? [] : (metadata_cols instanceof List)
         ? metadata_cols
         : metadata_cols.toString().split(',').collect { it.trim() }.findAll { it }
+    def kegg_excl_list = !params.exclude_kegg_prefixes ? [] : (params.exclude_kegg_prefixes instanceof List)
+        ? params.exclude_kegg_prefixes
+        : params.exclude_kegg_prefixes.toString().split(',').collect { it.trim() }.findAll { it }
+    def kegg_excl_json = groovy.json.JsonOutput.toJson(kegg_excl_list)
+
     def cols_json = groovy.json.JsonOutput.toJson(cols_list)
     """
     mkdir -p sample_matrices grouped_matrices
@@ -28,10 +33,24 @@ process summarize_annotations {
     import csv
     import json
     import os
+    import re
     from collections import defaultdict
 
     category = "${category}"
     requested_cols = json.loads('${cols_json}')
+
+    EXCL_KEGG = tuple(str(p) for p in json.loads('${kegg_excl_json}'))
+
+    def clean_kegg_pathway(term):
+        if term.startswith("map") or term.startswith("ko"):
+            digits = term[3:] if term.startswith("map") else term[2:]
+            if len(digits) == 5 and digits.isdigit():
+                if EXCL_KEGG and digits.startswith(EXCL_KEGG):
+                    return None
+                return f"map{digits}"
+        return term
+
+
 
     # 1. Load sample metadata from samples.csv
     sample_meta = {}
@@ -101,6 +120,9 @@ process summarize_annotations {
                     continue
 
                 terms = [t.strip() for t in raw_val.split(",") if t.strip() and t.strip() != "-"]
+                if field == "KEGG_Pathway":
+                    terms = [c for c in (clean_kegg_pathway(t) for t in terms) if c is not None]
+
 
                 for term in set(terms):
                     for s, cnt in counts_by_sample.items():

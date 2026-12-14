@@ -22,6 +22,10 @@ process core_accessory_enrichment {
         ? metadata_cols
         : metadata_cols.toString().split(',').collect { it.trim() }.findAll { it }
     def cols_json    = groovy.json.JsonOutput.toJson(cols_list)
+    def kegg_excl_list = !params.exclude_kegg_prefixes ? [] : (params.exclude_kegg_prefixes instanceof List)
+        ? params.exclude_kegg_prefixes
+        : params.exclude_kegg_prefixes.toString().split(',').collect { it.trim() }.findAll { it }
+    def kegg_excl_json = groovy.json.JsonOutput.toJson(kegg_excl_list)
     def core_thr     = params.core_threshold ?: 0.90
     def shell_thr    = params.shell_threshold ?: 0.15
     def min_grp      = params.min_group_size ?: 3
@@ -33,6 +37,7 @@ process core_accessory_enrichment {
     import csv
     import json
     import os
+    import re
     from collections import defaultdict, deque
     from scipy.stats import hypergeom
 
@@ -43,6 +48,18 @@ process core_accessory_enrichment {
     MIN_GROUP_SIZE = int("${min_grp}")
     MIN_GO_DEPTH = int("${min_go_depth}")
     MISSING_TOKENS = {"", "na", "n/a", "nan", "null", "none", "unassigned", "."}
+    
+    EXCL_KEGG = tuple(str(p) for p in json.loads('${kegg_excl_json}'))
+
+    def clean_kegg_pathway(term):
+        if term.startswith("map") or term.startswith("ko"):
+            digits = term[3:] if term.startswith("map") else term[2:]
+            if len(digits) == 5 and digits.isdigit():
+                if EXCL_KEGG and digits.startswith(EXCL_KEGG):
+                    return None
+                return f"map{digits}"
+        return term
+
 
     def is_missing(val):
         return val is None or val.strip().lower() in MISSING_TOKENS
@@ -269,8 +286,9 @@ process core_accessory_enrichment {
                 if not raw or raw == "-":
                     continue
                 terms = [t.strip() for t in raw.split(",") if t.strip() and t.strip() != "-"]
-                for t in set(terms):
-                    term_bg_reps[f][t].add(rep_id)
+                if f == "KEGG_Pathway":
+                    terms = [c for c in (clean_kegg_pathway(t) for t in terms) if c is not None]
+
 
             # GO terms split by sub-ontology and filtered by minimum hierarchy depth
             if "GOs" in col_idx and col_idx["GOs"] < len(parts):
