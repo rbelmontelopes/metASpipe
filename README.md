@@ -79,7 +79,7 @@ nextflow run metASpipe.nf -params-file params.yml
 
 ## Caveats
 
-- By default will occur the clustering of ultra-conserved housekeeping proteins such as histones (H3/H4), ubiquitin, actinin/tubulin, camodulin, and some core ribosomal proteins with identity larger than 99%. This should not affect the functional annotations as those ultra-conserved proteins have the same molecular functions, and the propagation of annotations keep the locus tags of the predicted genes per sample, allowing to track the number of gene copies in each sample.
+- By default, ultra-conserved housekeeping proteins such as histones (H3/H4), ubiquitin, actinin/tubulin, camodulin, and some core ribosomal proteins with identity larger than 99% will be clustered. This should not affect the functional annotations as those ultra-conserved proteins have the same molecular functions, and the propagation of annotations keep the locus tags of the predicted genes per sample, allowing to track the number of gene copies in each sample.
 
 # Funding
 
