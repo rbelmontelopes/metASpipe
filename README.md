@@ -59,6 +59,7 @@ nextflow run metASpipe.nf -params-file params.yml
 ├── sample_X
 ├── functional_summaries
 ├── pangenome_enrichment
+├── pangenome_plots_and_filtered
 └── propagated_annotations
 ```
 
@@ -71,6 +72,8 @@ nextflow run metASpipe.nf -params-file params.yml
 - The **functional_summaries** folder (also separated by classes) will have '.tsv' files with counts of genes by the categorical columns (grouped_matrices folder) and by sample (sample_matrices folder) for the diffent kinds of annotations, and also a overview '.tsv' file.
 
 - In the **pangenome_enrichment** folder (also separated by classes), the *pangenome_tiers.tsv* files will have the occurence of the non-redundant proteins and their categorization as core or shell genes at global and sample levels, while hte *pangenome_summary.tsv* files will have the totals of core/shell genes globally and by sample. The subfolder *enrichment* holds the enrichment test results for each of the different kinds of annotations.
+
+- In the **pangenome_plots_and_filtered** folder have the enrichment results filtered by FDR cutoff and fold enrichment values indicated in the *params.yml* file as well as simple plots of the enriched terms for the KEGG pathways, GO, and COG terms.
 
 - The **propagated_annotations** folder (also separated by classes) holds a *gene_sharing_matrix.tsv* file that indicates how many genes were assigned to the non-reduntant gene clusters per sample, and subsets of the eggnog annotations for each sample, progagated using the non-reduntant gene clusters annotations.
 
