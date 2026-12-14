@@ -143,7 +143,7 @@ process plot_pangenome_summary {
             ont_col = filt.columns[1]
             label_col = "term_name" if "term_name" in filt.columns else ont_col
 
-            core_acc = filt[filt["gene_set"].isin(["Global_Core", "Global_Cloud"])].copy()
+            core_acc = filt[filt["gene_set"].isin(["Global_Core", "Global_Shell", "Global_Cloud"])].copy()
             if not core_acc.empty and ont_col in ("COG_category", "KEGG_Pathway", "GO_biological_process"):
                 core_acc["category"] = cat_name
                 core_acc["ontology"] = ont_col
@@ -152,8 +152,9 @@ process plot_pangenome_summary {
 
     if sig_records:
         df_top = pd.concat(sig_records, ignore_index=True)
-        # Keep top 12 strongest terms overall across Global_Core and Global_Cloud
-        df_top = df_top.sort_values("fdr_q_value").groupby(["category", "gene_set"]).head(4).head(25)
+        # Keep top 3 strongest terms per (category, tier) across Core, Shell, and Cloud
+        df_top = df_top.sort_values("fdr_q_value").groupby(["category", "gene_set"]).head(3).head(30)
+
         df_top["neg_log10_fdr"] = df_top["fdr_q_value"].apply(lambda q: -math.log10(max(q, 1e-300)))
         df_top["y_label"] = df_top["category"] + " | " + df_top["gene_set"].str.replace("Global_", "") + ": " + df_top["label"]
 
