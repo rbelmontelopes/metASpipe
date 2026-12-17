@@ -1,0 +1,18 @@
+# Conda caches and environments
+conda_cache/
+.conda/
+
+# Databases
+databases/
+database/
+db/
+
+# Nextflow temporary files
+work/
+.nextflow/
+.nextflow.log*
+
+# Results and temporary files
+results/
+*.tmp
+*.log
