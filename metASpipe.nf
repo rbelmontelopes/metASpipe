@@ -23,6 +23,10 @@ params.shell_threshold  = 0.15
 params.min_go_depth = 2
 params.fdr_cutoff          = 0.05
 params.min_fold_enrichment = 1.5
+params.mmseqs_start_sens = 3
+params.mmseqs_sens_steps = 1
+params.mmseqs_final_sens = 5.7
+
 
 include { tiara }                                from './modules/tiara.nf'
 include { dustmasker }                           from './modules/dustmasker.nf'

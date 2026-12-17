@@ -31,6 +31,13 @@ eggnog_max_forks: 1
 #Max number of CPUs for eggnog (set according to the avaliable number of processors)
 eggnog_cpus: 16
 
+# MMseqs2 sensitivity settings for eggNOG-mapper (-m mmseqs)
+# Lower final_sens (e.g., 4.0) for faster runs on huge bacterial catalogs; 5.7 is standard
+mmseqs_start_sens: 3
+mmseqs_sens_steps: 1
+mmseqs_final_sens: 5.7
+
+
 # Metadata categorical columns from samples.csv to aggregate functional profiles by
 metadata_cols:
   - location

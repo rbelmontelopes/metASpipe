@@ -34,9 +34,9 @@ process eggnog_mapper {
         -m mmseqs \\
         --data_dir "${eggnog_db_dir}" \\
         --tax_scope "${tax_scope}" \\
-        --start_sens 3 \\
-        --sens_steps 1 \\
-        --final_sens 5.7 \\
+        --start_sens ${params.mmseqs_start_sens ?: 3} \\
+        --sens_steps ${params.mmseqs_sens_steps ?: 1} \\
+        --final_sens ${params.mmseqs_final_sens ?: 5.7} \\
         --report_orthologs \\
         --cpu ${task.cpus}
     """
